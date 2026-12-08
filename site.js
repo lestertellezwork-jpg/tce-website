@@ -1099,7 +1099,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // Every content section becomes a numbered design sheet
   const sheetEls = Array.from(document.querySelectorAll('section')).filter(el =>
-    !el.classList.contains('hero-v2') && !el.classList.contains('page-hero-v2') && !el.closest('footer'));
+    !el.classList.contains('hero-v2') && !el.classList.contains('page-hero-v2') && !el.classList.contains('sf') && !el.classList.contains('v3-sec') && !el.classList.contains('v3-hpin') && !el.classList.contains('v3-cta') && !el.closest('footer'));
   const shTotal = String(sheetEls.length).padStart(2, '0');
   sheetEls.forEach((sec, i) => {
     sec.classList.add('sheet');
@@ -1480,7 +1480,7 @@ document.addEventListener('DOMContentLoaded', () => {
 })();
 
 // v98 full-minimal: inner pages get a solid header treatment
-try { if (!document.querySelector('.hero-v2')) document.body.classList.add('page-light'); } catch (e) {}
+try { if (!document.querySelector('.hero-v2') && !document.querySelector('.sf-hero')) document.body.classList.add('page-light'); } catch (e) {}
 
 // ---- Resource downloads: capture email via Web3Forms, then deliver the PDF ----
 document.querySelectorAll('form[data-rs-form]').forEach(f => {
